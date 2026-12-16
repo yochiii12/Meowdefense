@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &191777426
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 191777427}
+  m_Layer: 0
+  m_Name: ShootController
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &191777427
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 191777426}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.45, y: -0.11, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 994644852}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,6 +436,7 @@ GameObject:
   - component: {fileID: 994644850}
   - component: {fileID: 994644849}
   - component: {fileID: 994644848}
+  - component: {fileID: 994644853}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -427,7 +459,10 @@ MonoBehaviour:
   _moveSpeed: 5
   _rb2D: {fileID: 994644849}
   _maxHealth: 10
+  _currentHealth: 0
   _reboundForce: 5
+  _reboundLockDuration: 0.15
+  _invulnerabilityDuration: 0.6
 --- !u!50 &994644849
 Rigidbody2D:
   serializedVersion: 5
@@ -564,9 +599,25 @@ Transform:
   m_LocalPosition: {x: -0.11201, y: 0.24858, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 191777427}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &994644853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994644847}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 607ba483155045c46863c39ce7c631b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerShot
+  _aimPivot: {fileID: 0}
+  ShootController: {fileID: 191777427}
+  candy: {fileID: 4121903835640311218, guid: cec3e062da2668447894edfc4ffde8d8, type: 3}
 --- !u!1 &1017691897
 GameObject:
   m_ObjectHideFlags: 0
