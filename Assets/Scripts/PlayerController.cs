@@ -63,6 +63,11 @@ public class PlayerController : MonoBehaviour
             }
             StopAllCoroutines();
             _isTakingDamage = false;
+
+            if (GameManager.instance != null)
+            {
+                GameManager.instance.GameOver();
+            }
             return;
         }
         Vector2 reboundDirection = new Vector2(transform.position.x - damageSourcePosition.x, transform.position.y - damageSourcePosition.y).normalized;
